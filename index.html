@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Hub – Academic Support & Research Guidance</title>
+  <meta name="description" content="Academic guidance, research support, and skill-building for Master's and PhD researchers. We guide, mentor, and explain — we never replace the researcher.">
+  <meta property="og:title" content="Engineering Hub – Academic Support & Research Guidance">
+  <meta property="og:description" content="Guiding researchers, not replacing them. Academic guidance for Master's, PhD, and academic professionals.">
+  <meta property="og:type" content="website">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@2.0.0/dist/iconify-icon.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eef6f7',100:'#d0e8eb',200:'#a1d1d8',300:'#6fb5c0',400:'#4a9dac',500:'#2a8494',600:'#1f6b78',700:'#1a5a65',800:'#164a53',900:'#112f36' },
+            navy: { 50:'#eef1f6',100:'#d3dae6',200:'#a7b5cd',300:'#7b8fb4',400:'#4f6a9b',500:'#2d4a7a',600:'#233b62',700:'#1a2d4d',800:'#152240',900:'#0f1a30' },
+            surface: { 50:'#ffffff',100:'#f6f8fa',200:'#edf0f4',300:'#e3e7ed',400:'#cdd3dc' }
+          },
+          fontFamily: { serif:['Playfair Display','Georgia','serif'], sans:['Inter','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:#fff;color:#1a2d4d;overflow-x:hidden}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:#f6f8fa}
+    ::-webkit-scrollbar-thumb{background:#a7b5cd;border-radius:3px}
+    ::-webkit-scrollbar-thumb:hover{background:#4f6a9b}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+    .reveal-delay-1{transition-delay:.1s}.reveal-delay-2{transition-delay:.2s}.reveal-delay-3{transition-delay:.3s}.reveal-delay-4{transition-delay:.4s}.reveal-delay-5{transition-delay:.5s}.reveal-delay-6{transition-delay:.6s}.reveal-delay-7{transition-delay:.7s}
+    .grid-bg{background-image:linear-gradient(rgba(26,45,77,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(26,45,77,.025) 1px,transparent 1px);background-size:64px 64px}
+    .service-card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+    .service-card:hover{transform:translateY(-4px);box-shadow:0 20px 44px -12px rgba(26,45,77,.13);border-color:rgba(42,132,148,.35)}
+    .service-card:hover .service-icon{background:rgba(42,132,148,.08);color:#2a8494}
+    .course-card{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s cubic-bezier(.16,1,.3,1)}
+    .course-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(26,45,77,.12)}
+    .faq-answer{max-height:0;overflow:hidden;transition:max-height .5s cubic-bezier(.16,1,.3,1),padding .3s ease}
+    .faq-item.open .faq-answer{max-height:300px}
+    .faq-item.open .faq-chevron{transform:rotate(180deg)}
+    .faq-chevron{transition:transform .3s ease}
+    .sticky-cta{transform:translateY(100%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+    .sticky-cta.show{transform:translateY(0)}
+    .nav-scrolled{background:rgba(255,255,255,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(26,45,77,.06)}
+    .philosophy-line{width:32px;height:2px;background:#2a8494;transition:width .4s ease}
+    .philosophy-block:hover .philosophy-line{width:48px}
+    .btn-primary{background:#152240;color:#fff;transition:background .3s ease,transform .2s ease,box-shadow .3s ease,opacity .3s ease}
+    .btn-primary:hover{background:#1a5a65;transform:translateY(-1px);box-shadow:0 8px 28px -4px rgba(42,132,148,.35)}
+    .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;box-shadow:none}
+    .btn-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.2);transition:all .3s ease}
+    .btn-secondary:hover{border-color:rgba(42,132,148,.6);color:#6fb5c0;background:rgba(42,132,148,.06)}
+    .tag{font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+    .section-divider{width:40px;height:1.5px;background:#2a8494}
+    .mobile-menu{transform:translateX(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+    .mobile-menu.open{transform:translateX(0)}
+    .logo-bg-hero{background-image:url('https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792');background-size:60% auto;background-position:center center;background-repeat:no-repeat;filter:blur(6px) saturate(.6)}
+    .logo-bg-course{background-image:url('https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792');background-size:50% auto;background-position:center center;background-repeat:no-repeat;filter:blur(3px) saturate(.5)}
+    @keyframes floatOrb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}}
+    @keyframes floatOrbReverse{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(10px) rotate(-2deg)}}
+    .float-orb{animation:floatOrb 6s ease-in-out infinite}
+    .float-orb-reverse{animation:floatOrbReverse 7s ease-in-out infinite}
+    @keyframes logoGlow{0%,100%{box-shadow:0 0 40px rgba(42,132,148,.08)}50%{box-shadow:0 0 60px rgba(42,132,148,.15)}}
+    .logo-glow{animation:logoGlow 4s ease-in-out infinite}
+    .outcome-card{transition:transform .4s cubic-bezier(.16,1,.3,1)}
+    .outcome-card:hover{transform:translateY(-2px)}
+    .accent-line{width:28px;height:2px;background:linear-gradient(90deg,#2a8494,#1a5a65);border-radius:1px}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;vertical-align:middle;margin-right:8px}
+    .resource-card{transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s cubic-bezier(.16,1,.3,1),border-color .3s ease}
+    .resource-card:hover{transform:translateY(-3px);box-shadow:0 16px 36px -8px rgba(26,45,77,.1);border-color:rgba(42,132,148,.3)}
+    .resource-card:hover .resource-icon{background:rgba(42,132,148,.08);color:#2a8494}
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-brand-300/30 flex-shrink-0 group-hover:border-brand-400/60 transition-all duration-300">
+          <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="Engineering Hub Logo" class="w-full h-full object-cover">
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-[13px] font-semibold text-navy-700 tracking-tight group-hover:text-brand-600 transition-colors duration-300">Engineering Hub</span>
+          <span class="text-[9px] font-medium text-navy-300 tracking-[0.15em] uppercase">Academic Support</span>
+        </div>
+      </a>
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#philosophy" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Philosophy</a>
+        <a href="#services" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Services</a>
+        <a href="#courses" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Courses</a>
+        <a href="#resources" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Resources</a>
+        <a href="#outcomes" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Outcomes</a>
+        <a href="#contact" class="text-[12px] font-medium text-navy-400 hover:text-navy-700 tracking-wide transition-colors duration-300">Contact</a>
+        <a href="#contact" class="btn-primary text-[10px] font-bold tracking-[0.12em] uppercase px-5 py-2.5 rounded-md">Book Consultation</a>
+      </div>
+      <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center text-navy-700">
+        <iconify-icon icon="lucide:menu" class="text-xl"></iconify-icon>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-white">
+    <div class="px-6 h-16 flex items-center justify-between border-b border-surface-200">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-brand-300/30">
+          <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="Logo" class="w-full h-full object-cover">
+        </div>
+        <span class="text-[13px] font-semibold text-navy-700">Engineering Hub</span>
+      </div>
+      <button id="closeMenu" class="w-10 h-10 flex items-center justify-center text-navy-700">
+        <iconify-icon icon="lucide:x" class="text-xl"></iconify-icon>
+      </button>
+    </div>
+    <div class="flex flex-col px-6 py-8 gap-1">
+      <a href="#philosophy" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Philosophy</a>
+      <a href="#services" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Services</a>
+      <a href="#courses" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Courses</a>
+      <a href="#resources" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Resources</a>
+      <a href="#outcomes" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Outcomes</a>
+      <a href="#contact" class="mobile-nav-link text-base font-medium text-navy-700 py-3 border-b border-surface-100">Contact</a>
+      <a href="#contact" class="btn-primary text-[11px] font-bold tracking-[0.12em] uppercase px-5 py-3 rounded-md text-center mt-6">Book Consultation</a>
+    </div>
+  </div>
+
+
+  <!-- ===================== HERO ===================== -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="absolute inset-0 logo-bg-hero opacity-30"></div>
+    <div class="absolute inset-0 bg-gradient-to-br from-navy-900/95 via-navy-800/90 to-brand-900/85"></div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image:linear-gradient(rgba(111,181,192,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(111,181,192,.6) 1px,transparent 1px);background-size:64px 64px"></div>
+    <div class="absolute top-1/4 right-[10%] float-orb hidden lg:block">
+      <div class="w-48 h-48 rounded-full overflow-hidden opacity-[0.06] border border-brand-400/10">
+        <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover" style="filter:blur(2px)">
+      </div>
+    </div>
+    <div class="absolute bottom-1/3 right-[25%] float-orb-reverse hidden lg:block">
+      <div class="w-32 h-32 rounded-full overflow-hidden opacity-[0.04] border border-brand-400/10">
+        <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover" style="filter:blur(3px)">
+      </div>
+    </div>
+    <div class="relative z-10 max-w-6xl mx-auto px-6 pt-24 pb-16 w-full">
+      <div class="grid lg:grid-cols-5 gap-12 items-center">
+        <div class="lg:col-span-3 max-w-xl">
+          <div class="reveal flex items-center gap-3 mb-8">
+            <div class="w-8 h-[1px] bg-brand-400"></div>
+            <span class="tag text-brand-300 font-medium">Academic Guidance & Research Support</span>
+          </div>
+          <h1 class="reveal reveal-delay-1 font-serif text-4xl md:text-5xl lg:text-[54px] font-500 text-white leading-[1.08] tracking-tight mb-6">
+            Guiding researchers,<br><span class="text-brand-300">not replacing</span> them.
+          </h1>
+          <p class="reveal reveal-delay-2 text-[15px] md:text-base font-light text-white/60 leading-relaxed max-w-lg mb-4">
+            Academic guidance, research support, and skill-building for serious researchers. We work with Master's, PhD candidates, and academic professionals who value understanding over shortcuts.
+          </p>
+          <p class="reveal reveal-delay-3 text-[11px] font-medium text-white/30 tracking-[0.15em] uppercase mb-10">Master's · PhD · Academic Professionals</p>
+          <div class="reveal reveal-delay-4 flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="bg-brand-500 text-white text-[11px] font-bold tracking-[0.12em] uppercase px-8 py-4 rounded-md hover:bg-brand-400 transition-all duration-300 text-center shadow-lg shadow-brand-600/20">Book an Academic Consultation</a>
+            <a href="#services" class="btn-secondary text-[11px] font-semibold tracking-[0.12em] uppercase px-8 py-4 rounded-md text-center">Explore Our Services</a>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-5 lg:col-span-2 flex justify-center">
+          <div class="relative">
+            <div class="absolute -inset-6 rounded-full bg-gradient-to-br from-brand-400/10 to-navy-500/10 blur-2xl"></div>
+            <div class="relative w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-brand-400/20 logo-glow">
+              <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="Engineering Hub" class="w-full h-full object-cover">
+            </div>
+            <div class="absolute -top-2 right-8 w-2.5 h-2.5 rounded-full bg-brand-400/40 float-orb"></div>
+            <div class="absolute bottom-6 -left-3 w-2 h-2 rounded-full bg-brand-300/30 float-orb-reverse"></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-6 mt-16 md:mt-24 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0 md:divide-x md:divide-white/10 max-w-2xl">
+        <div class="md:pr-8"><div class="text-2xl font-serif font-600 text-white">500+</div><div class="text-[11px] text-white/35 mt-1 tracking-wide">Researchers Guided</div></div>
+        <div class="md:pl-8 md:pr-8"><div class="text-2xl font-serif font-600 text-white">50+</div><div class="text-[11px] text-white/35 mt-1 tracking-wide">Universities Served</div></div>
+        <div class="md:pl-8 md:pr-8"><div class="text-2xl font-serif font-600 text-white">8+</div><div class="text-[11px] text-white/35 mt-1 tracking-wide">Years of Mentoring</div></div>
+        <div class="md:pl-8"><div class="text-2xl font-serif font-600 text-white">98%</div><div class="text-[11px] text-white/35 mt-1 tracking-wide">Satisfaction Rate</div></div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-[9px] text-white/25 tracking-[0.2em] uppercase">Scroll</span>
+      <iconify-icon icon="lucide:chevron-down" class="text-white/25 text-sm"></iconify-icon>
+    </div>
+  </section>
+
+
+  <!-- ===================== PHILOSOPHY ===================== -->
+  <section id="philosophy" class="py-24 md:py-32 grid-bg">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-16 md:mb-20">
+        <div class="reveal flex items-center gap-3 mb-6"><div class="section-divider"></div><span class="tag text-brand-500 font-medium">Our Philosophy</span></div>
+        <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">We explain, correct, and guide —<br class="hidden md:block"> we never bypass the researcher.</h2>
+        <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed">Every engagement starts with understanding your research question. We don't execute blindly — we mentor with clarity, ensuring you grow as a scholar throughout the process.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+        <div class="reveal reveal-delay-2 philosophy-block group p-8 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300">
+          <div class="philosophy-line mb-6"></div>
+          <h3 class="font-serif text-lg font-500 text-navy-700 mb-3">Guidance Before Execution</h3>
+          <p class="text-[14px] font-light text-navy-400 leading-relaxed">Before any work begins, we discuss your objectives, methodology, and expectations. Every step is explained so you understand the 'why' behind each decision.</p>
+        </div>
+        <div class="reveal reveal-delay-3 philosophy-block group p-8 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300">
+          <div class="philosophy-line mb-6"></div>
+          <h3 class="font-serif text-lg font-500 text-navy-700 mb-3">Transparency in Every Step</h3>
+          <p class="text-[14px] font-light text-navy-400 leading-relaxed">You see every draft, every analysis, and every revision. Nothing is hidden. You review, question, and approve at every stage before moving forward.</p>
+        </div>
+        <div class="reveal reveal-delay-4 philosophy-block group p-8 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300">
+          <div class="philosophy-line mb-6"></div>
+          <h3 class="font-serif text-lg font-500 text-navy-700 mb-3">Skill-Building, Not Dependency</h3>
+          <p class="text-[14px] font-light text-navy-400 leading-relaxed">Our goal is to make you a stronger, more independent researcher. Every session is designed to transfer knowledge, not create reliance on our support.</p>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-5 mt-16 md:mt-20 max-w-3xl mx-auto text-center">
+        <iconify-icon icon="lucide:quote" class="text-brand-200 text-2xl mb-4"></iconify-icon>
+        <p class="font-serif text-xl md:text-2xl font-400 text-navy-600 leading-relaxed italic">"A researcher who understands their own work will always outperform one who simply submits it."</p>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <div class="accent-line"></div>
+          <span class="text-[11px] font-medium text-navy-300 tracking-[0.12em] uppercase">Core Principle — Engineering Hub</span>
+          <div class="accent-line"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== SERVICES ===================== -->
+  <section id="services" class="py-24 md:py-32 bg-surface-100" style="background-image:linear-gradient(180deg,transparent 0%,rgba(42,132,148,.03) 50%,transparent 100%)">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-16 md:mb-20">
+        <div class="reveal flex items-center gap-3 mb-6"><div class="section-divider"></div><span class="tag text-brand-500 font-medium">Services Overview</span></div>
+        <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">Structured support for every<br class="hidden md:block"> stage of your research.</h2>
+        <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed">Each service is designed to enhance your understanding and output — not to replace your intellectual contribution.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="reveal reveal-delay-1 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:file-text" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Academic Writing & Structuring</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Guidance on APA 7 formatting, chapter organization, table/figure placement, and argument flow — with full explanations at each step.</p>
+        </div>
+        <div class="reveal reveal-delay-2 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:flask-conical" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Research Methodology Guidance</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Help selecting and justifying your research approach — qualitative, quantitative, or mixed methods — with reasoning you can defend.</p>
+        </div>
+        <div class="reveal reveal-delay-3 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:database" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Source Provision & Verification</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Access to peer-reviewed journals through paid and institutional databases. Sources verified for relevance, recency, and credibility.</p>
+        </div>
+        <div class="reveal reveal-delay-4 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:shield-check" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Plagiarism & AI Detection Review</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Thorough scans with detailed reports. We identify flagged sections and guide you on proper paraphrasing, citation, and original phrasing.</p>
+        </div>
+        <div class="reveal reveal-delay-2 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:languages" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Language Editing & Proofreading</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Academic tone refinement, grammar correction, and clarity improvements — with tracked changes so you see and learn from every edit.</p>
+        </div>
+        <div class="reveal reveal-delay-3 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:bar-chart-3" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Data Analysis Support</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Statistical analysis using Excel, SPSS, and other tools. Results are explained and validated — you'll understand your own data deeply.</p>
+        </div>
+        <div class="reveal reveal-delay-4 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:clipboard-list" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">Questionnaire & Sampling Design</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Designing reliable, validated instruments. We help with question framing, scale selection, sampling strategy, and justification.</p>
+        </div>
+        <div class="reveal reveal-delay-5 service-card bg-white border border-surface-200 rounded-lg p-6">
+          <div class="service-icon w-10 h-10 rounded-lg bg-surface-100 flex items-center justify-center text-navy-500 mb-5 transition-all duration-300"><iconify-icon icon="lucide:cpu" class="text-lg"></iconify-icon></div>
+          <h4 class="text-[13px] font-semibold text-navy-700 mb-2 tracking-tight">AI Tools Guidance</h4>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed">Learn ethical, academic use of AI tools — what's acceptable, what isn't, and how to leverage technology without compromising integrity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== COURSES ===================== -->
+  <section id="courses" class="py-24 md:py-32 grid-bg">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16 md:mb-20">
+        <div class="max-w-xl">
+          <div class="reveal flex items-center gap-3 mb-6"><div class="section-divider"></div><span class="tag text-brand-500 font-medium">Learning & Courses</span></div>
+          <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">Build skills that last<br class="hidden md:block"> beyond your degree.</h2>
+          <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed">Structured courses designed to make you a more capable, confident, and independent researcher.</p>
+        </div>
+        <div class="reveal reveal-delay-3 flex flex-wrap gap-2">
+          <span class="text-[10px] font-medium tracking-[0.1em] uppercase text-brand-600 bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-full">Group Courses</span>
+          <span class="text-[10px] font-medium tracking-[0.1em] uppercase text-brand-600 bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-full">1-on-1 Mentoring</span>
+          <span class="text-[10px] font-medium tracking-[0.1em] uppercase text-brand-600 bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-full">Intensive</span>
+          <span class="text-[10px] font-medium tracking-[0.1em] uppercase text-brand-600 bg-brand-50 border border-brand-100 px-3 py-1.5 rounded-full">Non-Intensive</span>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="reveal reveal-delay-1 course-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="h-44 relative overflow-hidden logo-bg-course"><div class="absolute inset-0 bg-navy-800/70"></div><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><iconify-icon icon="lucide:pen-line" class="text-white/70 text-4xl mb-1"></iconify-icon><span class="text-[9px] text-white/30 tracking-[0.15em] uppercase block">Writing</span></div></div></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-600 bg-brand-50 px-2 py-1 rounded">Popular</span><span class="text-[9px] font-medium tracking-[0.1em] uppercase text-navy-300">6 Weeks</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-2">Academic Writing Course</h4>
+            <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-4">Master thesis structure, academic tone, citation integration, and argument development from introduction to conclusion.</p>
+            <div class="flex items-center justify-between"><div class="flex gap-3"><span class="text-[10px] text-navy-300">Group</span><span class="text-[10px] text-navy-200">·</span><span class="text-[10px] text-navy-300">1-on-1</span></div><a href="#contact" class="text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors">Learn More →</a></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2 course-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="h-44 relative overflow-hidden logo-bg-course"><div class="absolute inset-0 bg-navy-800/70"></div><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><iconify-icon icon="lucide:git-branch" class="text-white/70 text-4xl mb-1"></iconify-icon><span class="text-[9px] text-white/30 tracking-[0.15em] uppercase block">Methodology</span></div></div></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-[9px] font-medium tracking-[0.1em] uppercase text-navy-300">8 Weeks</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-2">Research Methodology Course</h4>
+            <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-4">From research design to data collection — learn to choose, justify, and apply the right methodology for your study.</p>
+            <div class="flex items-center justify-between"><div class="flex gap-3"><span class="text-[10px] text-navy-300">Group</span><span class="text-[10px] text-navy-200">·</span><span class="text-[10px] text-navy-300">Intensive</span></div><a href="#contact" class="text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors">Learn More →</a></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-3 course-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="h-44 relative overflow-hidden logo-bg-course"><div class="absolute inset-0 bg-navy-800/70"></div><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><iconify-icon icon="lucide:bookmark" class="text-white/70 text-4xl mb-1"></iconify-icon><span class="text-[9px] text-white/30 tracking-[0.15em] uppercase block">References</span></div></div></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-[9px] font-medium tracking-[0.1em] uppercase text-navy-300">3 Weeks</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-2">Reference Management</h4>
+            <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-4">Hands-on training with Mendeley, EndNote, and Zotero — organize, cite, and manage your references efficiently.</p>
+            <div class="flex items-center justify-between"><div class="flex gap-3"><span class="text-[10px] text-navy-300">1-on-1</span><span class="text-[10px] text-navy-200">·</span><span class="text-[10px] text-navy-300">Workshop</span></div><a href="#contact" class="text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors">Learn More →</a></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-4 course-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="h-44 relative overflow-hidden logo-bg-course"><div class="absolute inset-0 bg-navy-800/70"></div><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><iconify-icon icon="lucide:brain-circuit" class="text-white/70 text-4xl mb-1"></iconify-icon><span class="text-[9px] text-white/30 tracking-[0.15em] uppercase block">AI Ethics</span></div></div></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-600 bg-brand-50 px-2 py-1 rounded">New</span><span class="text-[9px] font-medium tracking-[0.1em] uppercase text-navy-300">4 Weeks</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-2">AI for Researchers</h4>
+            <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-4">Ethical AI use in academia — what tools help, what to avoid, and how to maintain integrity in the age of AI.</p>
+            <div class="flex items-center justify-between"><div class="flex gap-3"><span class="text-[10px] text-navy-300">Group</span><span class="text-[10px] text-navy-200">·</span><span class="text-[10px] text-navy-300">Non-Intensive</span></div><a href="#contact" class="text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors">Learn More →</a></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-5 course-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="h-44 relative overflow-hidden logo-bg-course"><div class="absolute inset-0 bg-navy-800/70"></div><div class="absolute inset-0 flex items-center justify-center"><div class="text-center"><iconify-icon icon="lucide:trending-up" class="text-white/70 text-4xl mb-1"></iconify-icon><span class="text-[9px] text-white/30 tracking-[0.15em] uppercase block">Data</span></div></div></div>
+          <div class="p-6">
+            <div class="flex items-center gap-2 mb-3"><span class="text-[9px] font-medium tracking-[0.1em] uppercase text-navy-300">6 Weeks</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-2">Data Analysis Workshop</h4>
+            <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-4">Practical training in Excel, SPSS, and statistical interpretation — learn to analyze, validate, and present your data.</p>
+            <div class="flex items-center justify-between"><div class="flex gap-3"><span class="text-[10px] text-navy-300">Group</span><span class="text-[10px] text-navy-200">·</span><span class="text-[10px] text-navy-300">Intensive</span></div><a href="#contact" class="text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors">Learn More →</a></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-6 bg-gradient-to-br from-navy-800 to-navy-900 rounded-lg p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute inset-0 logo-bg-course opacity-[0.06]"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 rounded-full overflow-hidden border border-brand-400/20 mb-5"><img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover" style="filter:saturate(.5)"></div>
+            <h4 class="font-serif text-lg font-500 text-white mb-3">Need a Custom Learning Path?</h4>
+            <p class="text-[13px] font-light text-white/40 leading-relaxed">We design personalized mentoring tracks based on your research stage, discipline, and specific skill gaps.</p>
+          </div>
+          <a href="#contact" class="relative z-10 mt-8 inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.1em] uppercase text-brand-300 hover:text-white transition-colors duration-300">Discuss Your Plan <iconify-icon icon="lucide:arrow-right" class="text-sm"></iconify-icon></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ====================================================================
+       RESOURCES & PROJECTS SECTION
+       ====================================================================
+       
+       HOW TO ADD PDFs AND FILES:
+       
+       1. Create a folder called "files" next to index.html:
+          
+             your-folder/
+             ├── index.html
+             └── files/
+                 ├── research-methodology-guide.pdf
+                 ├── apa-formatting-guide.pdf
+                 └── thesis-checklist.pdf
+       
+       2. Upload the entire folder to Netlify (drag & drop)
+       
+       3. For each resource below, update:
+          - The title (h4 tag)
+          - The description (p tag)
+          - The href on the download link to point to your file
+            Example: href="files/research-methodology-guide.pdf"
+       
+       4. To add MORE resources, copy one resource-card block
+          and paste it inside the grid div
+       
+       5. Supported file types: PDF, DOCX, PPTX, XLSX — any file
+       
+       ==================================================================== -->
+  <section id="resources" class="py-24 md:py-32 bg-surface-100" style="background-image:linear-gradient(180deg,transparent 0%,rgba(42,132,148,.03) 50%,transparent 100%)">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-16 md:mb-20">
+        <div class="reveal flex items-center gap-3 mb-6">
+          <div class="section-divider"></div>
+          <span class="tag text-brand-500 font-medium">Resources & Projects</span>
+        </div>
+        <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">
+          Free guides, templates,<br class="hidden md:block"> and research resources.
+        </h2>
+        <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed">
+          Download our curated academic resources. These materials are designed to support your research process — use them freely.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- RESOURCE 1 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-1 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:file-text" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">Research Methodology Guide</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">PDF · 2.4 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            A comprehensive guide covering qualitative, quantitative, and mixed methods — with examples from engineering and applied sciences.
+          </p>
+          <a href="files/research-methodology-guide.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download PDF
+          </a>
+        </div>
+
+        <!-- RESOURCE 2 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-2 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:file-check" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">APA 7th Edition Formatting Guide</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">PDF · 1.8 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            Complete formatting reference: fonts, margins, headings, tables, figures, citations, and reference list — all following APA 7 guidelines.
+          </p>
+          <a href="files/apa-formatting-guide.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download PDF
+          </a>
+        </div>
+
+        <!-- RESOURCE 3 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-3 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:clipboard-check" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">Thesis Submission Checklist</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">PDF · 0.5 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            A step-by-step checklist to ensure your thesis is ready for submission — covering structure, formatting, references, and common mistakes.
+          </p>
+          <a href="files/thesis-checklist.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download PDF
+          </a>
+        </div>
+
+        <!-- RESOURCE 4 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-4 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:bar-chart-big" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">Statistical Analysis Templates</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">XLSX · 1.2 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            Pre-built Excel templates for t-tests, ANOVA, regression, and correlation — with formulas, formatting, and result interpretation guides.
+          </p>
+          <a href="files/statistical-templates.xlsx" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download File
+          </a>
+        </div>
+
+        <!-- RESOURCE 5 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-5 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:presentation" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">Research Presentation Template</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">PPTX · 3.1 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            A clean, academic slide template for thesis defenses and conference presentations — with proper figure, table, and citation layouts.
+          </p>
+          <a href="files/presentation-template.pptx" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download File
+          </a>
+        </div>
+
+        <!-- RESOURCE 6 — Edit title, description, and href below -->
+        <div class="reveal reveal-delay-6 resource-card bg-white border border-surface-200 rounded-lg p-6 flex flex-col">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="resource-icon w-11 h-11 rounded-lg bg-surface-100 flex items-center justify-center text-navy-400 flex-shrink-0 transition-all duration-300">
+              <iconify-icon icon="lucide:shield-alert" class="text-xl"></iconify-icon>
+            </div>
+            <div>
+              <h4 class="text-[13px] font-semibold text-navy-700 tracking-tight mb-1">Plagiarism Prevention Guide</h4>
+              <span class="text-[10px] font-medium tracking-[0.08em] uppercase text-brand-500">PDF · 1.1 MB</span>
+            </div>
+          </div>
+          <p class="text-[12.5px] font-light text-navy-400 leading-relaxed mb-5 flex-1">
+            Understanding plagiarism types, proper paraphrasing techniques, citation best practices, and how to use detection tools effectively.
+          </p>
+          <a href="files/plagiarism-prevention-guide.pdf" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-[10px] font-semibold text-brand-500 hover:text-brand-700 tracking-[0.08em] uppercase transition-colors duration-300">
+            <iconify-icon icon="lucide:download" class="text-sm"></iconify-icon>
+            Download PDF
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Add more resources note -->
+      <div class="reveal mt-10 text-center">
+        <p class="text-[11px] text-navy-300">More resources added regularly. <a href="#contact" class="text-brand-500 hover:text-brand-700 underline underline-offset-2 transition-colors">Suggest a resource</a></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== OUTCOMES ===================== -->
+  <section id="outcomes" class="py-24 md:py-32 grid-bg">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="max-w-xl mb-16 md:mb-20">
+        <div class="reveal flex items-center gap-3 mb-6"><div class="section-divider"></div><span class="tag text-brand-500 font-medium">Real Academic Outcomes</span></div>
+        <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">Not hype — just clearer,<br class="hidden md:block"> stronger academic work.</h2>
+        <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed">Real examples of how our guidance has improved research quality. All content anonymized to protect researcher confidentiality.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="reveal reveal-delay-1 outcome-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="p-6 border-b border-surface-100">
+            <div class="flex items-center gap-2 mb-3"><iconify-icon icon="lucide:file-edit" class="text-brand-500 text-sm"></iconify-icon><span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-brand-600">Writing Improvement</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-1">Thesis Chapter — Before & After</h4>
+            <p class="text-[12px] text-navy-300">Master's Research · Engineering Discipline</p>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-surface-200">
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-red-400 mb-3 block">Before</span><div class="text-[11.5px] text-navy-400 leading-relaxed font-light bg-red-50/60 rounded p-3 border border-red-100/50">"This study is about looking at the thing and seeing what happens when you change it and the results show that it is good."</div><p class="text-[10px] text-navy-300 mt-2 italic">Vague, informal, lacks precision</p></div>
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-500 mb-3 block">After</span><div class="text-[11.5px] text-navy-500 leading-relaxed bg-brand-50/60 rounded p-3 border border-brand-100/50">"This study investigates the effect of variable X on system performance Y, demonstrating a statistically significant improvement (p < 0.05) under controlled conditions."</div><p class="text-[10px] text-navy-300 mt-2 italic">Precise, formal, defensible</p></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-2 outcome-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="p-6 border-b border-surface-100">
+            <div class="flex items-center gap-2 mb-3"><iconify-icon icon="lucide:bar-chart-2" class="text-brand-500 text-sm"></iconify-icon><span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-brand-600">Data Presentation</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-1">Statistical Results — Before & After</h4>
+            <p class="text-[12px] text-navy-300">PhD Research · Social Sciences</p>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-surface-200">
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-red-400 mb-3 block">Before</span><div class="space-y-2"><div class="text-[11px] text-navy-400 bg-red-50/60 rounded p-2.5 border border-red-100/50">"The mean was 4.2 and the SD was 0.8 which means people agreed."</div><div class="text-[11px] text-navy-400 bg-red-50/60 rounded p-2.5 border border-red-100/50">No table. No chart. No test statistic.</div></div><p class="text-[10px] text-navy-300 mt-2 italic">Unstructured, no statistical rigor</p></div>
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-500 mb-3 block">After</span><div class="space-y-2"><div class="text-[11px] text-navy-500 bg-brand-50/60 rounded p-2.5 border border-brand-100/50">"A one-sample t-test indicated that the mean score (M = 4.2, SD = 0.8) was significantly above the neutral point, t(149) = 19.4, p < .001, d = 1.58."</div><div class="text-[11px] text-navy-500 bg-brand-50/60 rounded p-2.5 border border-brand-100/50">Formatted table + bar chart included.</div></div><p class="text-[10px] text-navy-300 mt-2 italic">Complete, properly reported, visual</p></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-3 outcome-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="p-6 border-b border-surface-100">
+            <div class="flex items-center gap-2 mb-3"><iconify-icon icon="lucide:list-tree" class="text-brand-500 text-sm"></iconify-icon><span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-brand-600">Structure & Flow</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-1">Literature Review — Before & After</h4>
+            <p class="text-[12px] text-navy-300">Master's Thesis · Computer Science</p>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-surface-200">
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-red-400 mb-3 block">Before</span><div class="text-[11.5px] text-navy-400 leading-relaxed bg-red-50/60 rounded p-3 border border-red-100/50">"Author A said this. Author B said that. Author C also said something similar. Many researchers have studied this topic."</div><p class="text-[10px] text-navy-300 mt-2 italic">List-style, no synthesis or critique</p></div>
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-500 mb-3 block">After</span><div class="text-[11.5px] text-navy-500 leading-relaxed bg-brand-50/60 rounded p-3 border border-brand-100/50">"While Author A and B converge on X, Author C's findings suggest a critical limitation — the absence of Y. This gap forms the basis for the present study."</div><p class="text-[10px] text-navy-300 mt-2 italic">Synthesized, critical, gap-identified</p></div>
+          </div>
+        </div>
+        <div class="reveal reveal-delay-4 outcome-card bg-white border border-surface-200 rounded-lg overflow-hidden">
+          <div class="p-6 border-b border-surface-100">
+            <div class="flex items-center gap-2 mb-3"><iconify-icon icon="lucide:presentation" class="text-brand-500 text-sm"></iconify-icon><span class="text-[10px] font-semibold tracking-[0.1em] uppercase text-brand-600">Visual Communication</span></div>
+            <h4 class="font-serif text-base font-500 text-navy-700 mb-1">Research Slides — Before & After</h4>
+            <p class="text-[12px] text-navy-300">PhD Defense · Engineering</p>
+          </div>
+          <div class="grid grid-cols-2 divide-x divide-surface-200">
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-red-400 mb-3 block">Before</span><div class="bg-red-50/60 rounded p-3 border border-red-100/50"><div class="text-[10px] text-navy-300 mb-1">Slide title: "Results"</div><div class="text-[10px] text-navy-400">• Bullet point 1<br>• Bullet point 2<br>• Bullet point 3<br>• Bullet point 4<br>• Bullet point 5</div></div><p class="text-[10px] text-navy-300 mt-2 italic">Text-heavy, no visual hierarchy</p></div>
+            <div class="p-5"><span class="text-[9px] font-semibold tracking-[0.1em] uppercase text-brand-500 mb-3 block">After</span><div class="bg-brand-50/60 rounded p-3 border border-brand-100/50"><div class="text-[10px] text-navy-500 mb-1">Slide: "Performance Comparison"</div><div class="text-[10px] text-navy-400">• Grouped bar chart<br>• 2 key findings highlighted<br>• p-values annotated<br>• Clean axis labels</div></div><p class="text-[10px] text-navy-300 mt-2 italic">Visual, focused, publication-quality</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact" class="py-24 md:py-32 bg-surface-100 relative overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] opacity-[0.015] pointer-events-none">
+      <img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover" style="filter:blur(8px)">
+    </div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-16 lg:gap-20">
+        <div>
+          <div class="reveal flex items-center gap-3 mb-6"><div class="section-divider"></div><span class="tag text-brand-500 font-medium">Consultation & Communication</span></div>
+          <h2 class="reveal reveal-delay-1 font-serif text-3xl md:text-4xl font-500 text-navy-700 leading-tight tracking-tight mb-5">Send your research<br> question. We'll respond.</h2>
+          <p class="reveal reveal-delay-2 text-[15px] font-light text-navy-400 leading-relaxed mb-10">We respond to academic inquiries throughout the day. Whether it's a quick methodology question or a full consultation request — we're here.</p>
+          <div class="reveal reveal-delay-3 space-y-4 mb-12">
+            <div class="flex items-center gap-4 p-4 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300 bg-white/60">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500"><iconify-icon icon="lucide:message-circle" class="text-lg"></iconify-icon></div>
+              <div><div class="text-[13px] font-medium text-navy-700">Direct Messages</div><div class="text-[12px] text-navy-400">Quick questions and initial inquiries</div></div>
+            </div>
+            <div class="flex items-center gap-4 p-4 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300 bg-white/60">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500"><iconify-icon icon="lucide:mail" class="text-lg"></iconify-icon></div>
+              <div><div class="text-[13px] font-medium text-navy-700">Email</div><div class="text-[12px] text-navy-400">engineering.hub.mena@gmail.com</div></div>
+            </div>
+            <div class="flex items-center gap-4 p-4 border border-surface-200 rounded-lg hover:border-brand-200 transition-colors duration-300 bg-white/60">
+              <div class="w-10 h-10 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500"><iconify-icon icon="lucide:calendar-check" class="text-lg"></iconify-icon></div>
+              <div><div class="text-[13px] font-medium text-navy-700">Scheduled Meetings</div><div class="text-[12px] text-navy-400">In-depth consultations and mentoring sessions</div></div>
+            </div>
+          </div>
+          <div class="reveal reveal-delay-4">
+            <h4 class="text-[11px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-5">Frequently Asked Questions</h4>
+            <div class="space-y-0">
+              <div class="faq-item border-t border-surface-200"><button class="faq-toggle w-full flex items-center justify-between py-4 text-left"><span class="text-[13px] font-medium text-navy-700 pr-4">Do you write the thesis for me?</span><iconify-icon icon="lucide:chevron-down" class="faq-chevron text-navy-300 text-sm flex-shrink-0"></iconify-icon></button><div class="faq-answer"><p class="text-[12.5px] font-light text-navy-400 leading-relaxed pb-4">No. We guide, structure, and mentor. You write, understand, and defend your own work. We never produce submissions without the researcher's full comprehension.</p></div></div>
+              <div class="faq-item border-t border-surface-200"><button class="faq-toggle w-full flex items-center justify-between py-4 text-left"><span class="text-[13px] font-medium text-navy-700 pr-4">How long does a typical consultation take?</span><iconify-icon icon="lucide:chevron-down" class="faq-chevron text-navy-300 text-sm flex-shrink-0"></iconify-icon></button><div class="faq-answer"><p class="text-[12.5px] font-light text-navy-400 leading-relaxed pb-4">Initial consultations are typically 30–45 minutes. Full mentoring engagements vary based on your research stage and needs — we'll outline a clear timeline during our first conversation.</p></div></div>
+              <div class="faq-item border-t border-surface-200"><button class="faq-toggle w-full flex items-center justify-between py-4 text-left"><span class="text-[13px] font-medium text-navy-700 pr-4">Do you work with all disciplines?</span><iconify-icon icon="lucide:chevron-down" class="faq-chevron text-navy-300 text-sm flex-shrink-0"></iconify-icon></button><div class="faq-answer"><p class="text-[12.5px] font-light text-navy-400 leading-relaxed pb-4">We specialize in engineering, computer science, and applied sciences. For other disciplines, we assess compatibility during the initial consultation and may recommend specialized colleagues.</p></div></div>
+              <div class="faq-item border-t border-surface-200 border-b"><button class="faq-toggle w-full flex items-center justify-between py-4 text-left"><span class="text-[13px] font-medium text-navy-700 pr-4">Is my research kept confidential?</span><iconify-icon icon="lucide:chevron-down" class="faq-chevron text-navy-300 text-sm flex-shrink-0"></iconify-icon></button><div class="faq-answer"><p class="text-[12.5px] font-light text-navy-400 leading-relaxed pb-4">Absolutely. All research materials, data, and communications are treated with strict confidentiality. We never share, publish, or reference your work without explicit written permission.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== CONTACT FORM — NETLIFY FORMS (sends to your Gmail) ===== -->
+        <div class="reveal reveal-delay-2">
+          <div class="bg-white border border-surface-200 rounded-lg p-8 md:p-10 shadow-sm">
+            <h3 class="font-serif text-xl font-500 text-navy-700 mb-2">Send Your Research Question</h3>
+            <p class="text-[13px] font-light text-navy-400 mb-8">We'll review and respond within the same day.</p>
+
+            <!--
+              ╔══════════════════════════════════════════════════════════════╗
+              ║  NETLIFY FORMS — SENDS TO YOUR GMAIL DIRECTLY             ║
+              ║                                                          ║
+              ║  After deploying to Netlify, do this ONE-TIME setup:     ║
+              ║                                                          ║
+              ║  1. Go to your Netlify site dashboard                     ║
+              ║  2. Click "Forms" in the left sidebar                    ║
+              ║  3. You'll see "contact" form listed                     ║
+              ║  4. Click it → "Notifications" → "Add notification"      ║
+              ║  5. Choose "Email notification"                          ║
+              ║  6. Enter: engineering.hub.mena@gmail.com                ║
+              ║  7. Click Save                                           ║
+              ║                                                          ║
+              ║  That's it! Every submission goes to your Gmail.         ║
+              ║  No API keys. No third-party services. Free forever.     ║
+              ╚══════════════════════════════════════════════════════════════╝
+            -->
+            <form id="contactForm" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" class="space-y-5">
+
+              <!-- Honeypot — must be present for spam filtering, leave hidden -->
+              <p class="hidden"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="text-[10px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-2 block">Full Name</label>
+                  <input type="text" name="name" required class="w-full px-4 py-3 text-[13px] text-navy-700 bg-surface-50 border border-surface-200 rounded-md focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20 transition-all duration-300 placeholder:text-navy-200" placeholder="Your name">
+                </div>
+                <div>
+                  <label class="text-[10px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-2 block">Email</label>
+                  <input type="email" name="email" required class="w-full px-4 py-3 text-[13px] text-navy-700 bg-surface-50 border border-surface-200 rounded-md focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20 transition-all duration-300 placeholder:text-navy-200" placeholder="your@email.com">
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[10px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-2 block">Academic Level</label>
+                <select name="academic_level" required class="w-full px-4 py-3 text-[13px] text-navy-700 bg-surface-50 border border-surface-200 rounded-md focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20 transition-all duration-300 appearance-none" style="background-image:url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%237fb5c0%22 stroke-width=%222%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 12px center">
+                  <option value="" disabled selected>Select your level</option>
+                  <option>Master's Student</option>
+                  <option>PhD Candidate</option>
+                  <option>Academic Professional</option>
+                  <option>Post-Doctoral Researcher</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[10px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-2 block">Area of Support Needed</label>
+                <select name="service_needed" required class="w-full px-4 py-3 text-[13px] text-navy-700 bg-surface-50 border border-surface-200 rounded-md focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20 transition-all duration-300 appearance-none" style="background-image:url('data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2212%22 height=%2212%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%237fb5c0%22 stroke-width=%222%22%3E%3Cpolyline points=%226 9 12 15 18 9%22/%3E%3C/svg%3E');background-repeat:no-repeat;background-position:right 12px center">
+                  <option value="" disabled selected>Select a service</option>
+                  <option>Academic Writing & Structuring</option>
+                  <option>Research Methodology Guidance</option>
+                  <option>Source Provision & Verification</option>
+                  <option>Plagiarism & AI Detection Review</option>
+                  <option>Language Editing & Proofreading</option>
+                  <option>Data Analysis Support</option>
+                  <option>Questionnaire & Sampling Design</option>
+                  <option>AI Tools Guidance</option>
+                  <option>Course Enrollment</option>
+                  <option>General Consultation</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-[10px] font-semibold tracking-[0.12em] uppercase text-navy-400 mb-2 block">Your Research Question</label>
+                <textarea rows="5" name="message" required class="w-full px-4 py-3 text-[13px] text-navy-700 bg-surface-50 border border-surface-200 rounded-md focus:outline-none focus:border-brand-400 focus:ring-1 focus:ring-brand-400/20 transition-all duration-300 placeholder:text-navy-200 resize-none" placeholder="Briefly describe your research topic, where you are in the process, and what specific help you need..."></textarea>
+              </div>
+
+              <button type="submit" id="submitBtn" class="w-full btn-primary text-[11px] font-bold tracking-[0.12em] uppercase px-8 py-4 rounded-md flex items-center justify-center">
+                <span id="btnText">Send Research Question</span>
+                <span id="btnSpinner" class="hidden"><span class="spinner"></span>Sending...</span>
+              </button>
+
+              <div id="formSuccess" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-full bg-brand-50 flex items-center justify-center mx-auto mb-4"><iconify-icon icon="lucide:check" class="text-brand-500 text-2xl"></iconify-icon></div>
+                <p class="text-[14px] font-medium text-navy-700 mb-1">Question sent successfully.</p>
+                <p class="text-[13px] text-navy-400">We'll review and respond within the day.</p>
+              </div>
+
+              <div id="formError" class="hidden text-center py-4">
+                <div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4"><iconify-icon icon="lucide:alert-circle" class="text-red-400 text-2xl"></iconify-icon></div>
+                <p class="text-[14px] font-medium text-navy-700 mb-1">Something went wrong.</p>
+                <p class="text-[13px] text-navy-400">Please try again or email us directly.</p>
+              </div>
+
+              <p id="formNote" class="text-[10px] text-navy-300 text-center">Your information is treated with strict academic confidentiality.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-navy-900 py-16 md:py-20 relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-80 h-80 opacity-[0.02] pointer-events-none"><img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover" style="filter:blur(10px)"></div>
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="grid md:grid-cols-4 gap-10 md:gap-8 mb-16">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white/10 flex-shrink-0"><img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="Engineering Hub" class="w-full h-full object-cover"></div>
+            <div class="flex flex-col leading-tight"><span class="text-[14px] font-semibold text-white tracking-tight">Engineering Hub</span><span class="text-[9px] font-medium text-white/25 tracking-[0.15em] uppercase">Academic Support & Research</span></div>
+          </div>
+          <p class="text-[13px] font-light text-white/35 leading-relaxed max-w-sm mb-6">Guiding Master's and PhD researchers with clarity, integrity, and a commitment to genuine academic development.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-full border border-white/8 flex items-center justify-center text-white/30 hover:text-brand-300 hover:border-brand-400/30 transition-all duration-300"><iconify-icon icon="lucide:linkedin" class="text-sm"></iconify-icon></a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/8 flex items-center justify-center text-white/30 hover:text-brand-300 hover:border-brand-400/30 transition-all duration-300"><iconify-icon icon="lucide:twitter" class="text-sm"></iconify-icon></a>
+            <a href="#" class="w-9 h-9 rounded-full border border-white/8 flex items-center justify-center text-white/30 hover:text-brand-300 hover:border-brand-400/30 transition-all duration-300"><iconify-icon icon="lucide:instagram" class="text-sm"></iconify-icon></a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-[10px] font-semibold tracking-[0.15em] uppercase text-white/25 mb-5">Platform</h5>
+          <div class="space-y-3">
+            <a href="#philosophy" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Our Philosophy</a>
+            <a href="#services" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Services</a>
+            <a href="#courses" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Courses</a>
+            <a href="#resources" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Resources</a>
+            <a href="#outcomes" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Outcomes</a>
+            <a href="#contact" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Contact</a>
+          </div>
+        </div>
+        <div>
+          <h5 class="text-[10px] font-semibold tracking-[0.15em] uppercase text-white/25 mb-5">Services</h5>
+          <div class="space-y-3">
+            <a href="#services" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Writing Guidance</a>
+            <a href="#services" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Methodology</a>
+            <a href="#services" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Data Analysis</a>
+            <a href="#services" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Plagiarism Review</a>
+            <a href="#courses" class="block text-[13px] text-white/40 hover:text-brand-300 transition-colors duration-300">Courses</a>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-white/15">© 2025 Engineering Hub. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-[11px] text-white/15 hover:text-white/40 transition-colors">Privacy Policy</a>
+          <a href="#" class="text-[11px] text-white/15 hover:text-white/40 transition-colors">Terms of Service</a>
+          <a href="#" class="text-[11px] text-white/15 hover:text-white/40 transition-colors">Academic Integrity</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===================== STICKY CTA ===================== -->
+  <div id="stickyCta" class="sticky-cta fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-surface-200 px-6 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+      <div class="hidden sm:flex items-center gap-3">
+        <div class="w-7 h-7 rounded-full overflow-hidden border border-brand-200 flex-shrink-0"><img src="https://z-cdn-media.chatglm.cn/files/dd8669f1-2b01-428e-91b3-afc10aca37ed.jpeg?auth_key=1882571879-1888ad17f19e4d8b9fcec97bea2dd878-0-4ba81035e5e7f2bcc400c91d084ce792" alt="" class="w-full h-full object-cover"></div>
+        <div><span class="text-[12px] font-medium text-navy-700">Ready to strengthen your research?</span><span class="text-[12px] text-navy-400 ml-1">Book a free initial consultation.</span></div>
+      </div>
+      <a href="#contact" class="btn-primary text-[10px] font-bold tracking-[0.12em] uppercase px-6 py-2.5 rounded-md sm:ml-auto">Book Consultation</a>
+    </div>
+  </div>
+
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // Navbar
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => { navbar.classList.toggle('nav-scrolled', window.scrollY > 80); });
+
+    // Sticky CTA
+    const stickyCta = document.getElementById('stickyCta');
+    const heroSection = document.querySelector('section');
+    window.addEventListener('scroll', () => {
+      stickyCta.classList.toggle('show', window.scrollY > heroSection.offsetTop + heroSection.offsetHeight + 400);
+    });
+
+    // Mobile Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenu');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => { mobileMenu.classList.add('open'); document.body.style.overflow = 'hidden'; });
+    closeMenuBtn.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => { mobileMenu.classList.remove('open'); document.body.style.overflow = ''; });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-toggle').forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const item = toggle.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(faq => faq.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Form Submission — Netlify Forms (AJAX)
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnSpinner = document.getElementById('btnSpinner');
+    const formSuccess = document.getElementById('formSuccess');
+    const formError = document.getElementById('formError');
+    const formNote = document.getElementById('formNote');
+
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Show loading
+      submitBtn.disabled = true;
+      btnText.classList.add('hidden');
+      btnSpinner.classList.remove('hidden');
+
+      try {
+        const formData = new FormData(contactForm);
+
+        // Netlify Forms requires URL-encoded body for AJAX
+        const body = new URLSearchParams(formData);
+
+        const response = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString()
+        });
+
+        if (response.ok) {
+          // Hide form fields, show success
+          Array.from(contactForm.children).forEach(child => {
+            if (child.id !== 'formSuccess') child.style.display = 'none';
+          });
+          formSuccess.classList.remove('hidden');
+        } else {
+          throw new Error('Form submission failed');
+        }
+      } catch (error) {
+        console.error('Form error:', error);
+        submitBtn.disabled = false;
+        btnText.classList.remove('hidden');
+        btnSpinner.classList.add('hidden');
+        formError.classList.remove('hidden');
+        formNote.style.display = 'none';
+        setTimeout(() => { formError.classList.add('hidden'); formNote.style.display = ''; }, 5000);
+      }
+    });
+
+    // Smooth Scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 80, behavior: 'smooth' });
+      });
+    });
+  </script>
+
+</body>
+</html>
